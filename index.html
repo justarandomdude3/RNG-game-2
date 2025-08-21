@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RNG Clicker Level Up</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f0f0f0; }
+  button { padding: 15px 30px; font-size: 18px; margin: 10px; cursor: pointer; }
+  .upgrade { margin: 10px 0; }
+</style>
+</head>
+<body>
+<h1>RNG Clicker Level Up</h1>
+<p id="output">Click the button!</p>
+<p>Current Level (1 in): <span id="currentN">10</span></p>
+<p>Luck Level: <span id="luckLevel">0</span></p>
+<p>Game Level: <span id="gameLevel">1</span></p>
+<button id="clickBtn">Click Me!</button>
+<p>Clicks: <span id="clicks">0</span></p>
+<script>
+let n = 10;
+let luck = 0;
+let clicks = 0;
+let gameLevel = 1;
+
+function updateDisplay() {
+  document.getElementById('currentN').innerText = n.toLocaleString();
+  document.getElementById('luckLevel').innerText = luck;
+  document.getElementById('clicks').innerText = clicks;
+  document.getElementById('gameLevel').innerText = gameLevel;
+}
+
+function rngClick() {
+  clicks++;
+  let chance = n / (1 + luck); // luck improves probability
+  let roll = Math.floor(Math.random() * chance) + 1;
+  if (roll === 1) {
+    gameLevel++;
+    n = Math.min(1e9, n * 10); // increase n by 10x each level
+    luck++; // gain luck boost on level up
+    document.getElementById('output').innerText = `🎉 Success! Advanced to level ${gameLevel}. Luck increased!`;
+  } else {
+    document.getElementById('output').innerText = `You rolled ${roll}, not 1. Try again!`;
+  }
+  updateDisplay();
+}
+
+document.getElementById('clickBtn').addEventListener('click', rngClick);
+updateDisplay();
+</script>
+</body>
+</html>
